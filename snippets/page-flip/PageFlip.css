@@ -1,0 +1,71 @@
+/* PageFlip — standalone styles. Override the variables on .page-flip or a parent. */
+.page-flip {
+  --pf-text: #111827;
+  --pf-muted: #6b7280;
+  --pf-ink: #111827;
+  --pf-radius: 28px;
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10; /* or set an explicit height */
+  border: 3px solid #fff;
+  border-radius: var(--pf-radius);
+  overflow: hidden;
+  background: #dfe9f2;
+  box-shadow: 0 0 0 1px rgba(17, 24, 39, .06), 0 18px 40px rgba(17, 24, 39, .28), 0 4px 10px rgba(17, 24, 39, .12);
+  outline: none;
+  isolation: isolate;
+}
+.page-flip:focus-visible { box-shadow: 0 0 0 3px var(--pf-ink), 0 18px 40px rgba(17, 24, 39, .28); }
+
+/* Fallback cross-fade stack (no WebGL2 / reduced motion) */
+.page-flip-stack img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0; transition: opacity .6s ease;
+  user-select: none;
+}
+.page-flip-stack img.is-current { opacity: 1; }
+
+/* WebGL curl canvas */
+.page-flip-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; touch-action: pan-y; cursor: grab;
+}
+.page-flip-canvas.is-ready { opacity: 1; }
+.page-flip-canvas:active { cursor: grabbing; }
+
+/* Controls pill */
+.page-flip-controls {
+  position: absolute; z-index: 2; left: 50%; bottom: 18px;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 0 0 1px rgba(17, 24, 39, .05), 0 6px 18px rgba(17, 24, 39, .14);
+}
+.page-flip-controls button {
+  width: 30px; height: 30px; border: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: transparent; color: var(--pf-text);
+  cursor: pointer;
+  transition: background-color .15s;
+}
+.page-flip-controls button:hover { background: rgba(17, 24, 39, .07); }
+.page-flip-controls .page-flip-toggle { margin-left: 2px; color: var(--pf-muted); }
+.page-flip-controls button:focus-visible { outline: 2px solid var(--pf-ink); outline-offset: 1px; }
+.page-flip-controls p {
+  margin: 0; padding: 0 6px;
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 13px; line-height: 1; white-space: nowrap;
+}
+.page-flip-title { font-weight: 600; color: var(--pf-text); }
+.page-flip-place { color: var(--pf-muted); }
+.page-flip-count { color: var(--pf-muted); font-variant-numeric: tabular-nums; padding-left: 8px; border-left: 1px solid rgba(17, 24, 39, .12); }
+
+@media (max-width: 640px) {
+  .page-flip { --pf-radius: 18px; }
+  .page-flip-controls { bottom: 10px; }
+  .page-flip-place { display: none; }
+}
